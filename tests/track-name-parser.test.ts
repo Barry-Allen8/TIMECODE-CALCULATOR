@@ -1,0 +1,2 @@
+import { describe, expect, it } from "vitest"; import { parseTrackName } from "@/lib/track-name-parser";
+describe("filename parser", () => { it("splits artist/title", () => expect(parseTrackName("03 - Lumen Shore - Golden Windows.mp3")).toEqual({ artist: "Lumen Shore", title: "Golden Windows" })); it("keeps plain title", () => expect(parseTrackName("ambient_take.wav")).toEqual({ artist: "", title: "ambient_take" })); });

@@ -1,0 +1,3 @@
+import { formatTimecode } from "@/lib/timecode";
+import type { ExportFormat, Track } from "@/types/track";
+export const formatTracklist = (tracks: Track[], format: ExportFormat, heading = "") => [heading.trim(), ...tracks.map((track, i) => { const time = formatTimecode(track.calculatedStartSeconds); const full = [track.artist, track.title].filter(Boolean).join(" — ") || "Untitled track"; if (format === "title") return `${time} ${track.title || track.artist || "Untitled track"}`; if (format === "numbered") return `${i + 1}. ${time} ${full}`; if (format === "bracketed") return `[${time}] ${full}`; return `${time} ${full}`; })].filter(Boolean).join("\n");

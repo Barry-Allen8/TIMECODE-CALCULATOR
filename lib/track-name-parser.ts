@@ -1,0 +1,1 @@
+export const parseTrackName = (filename: string) => { const withoutExtension = filename.replace(/\.[^/.]+$/, ""); const clean = withoutExtension.replace(/^\s*\d{1,3}\s*(?:[-_.]|\)|\s)+\s*/, "").trim(); const match = clean.match(/^(.+?)\s+(?:-|—)\s+(.+)$/); return match ? { artist: match[1].trim(), title: match[2].trim() } : { artist: "", title: clean }; };
